@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://ameertll2-cyber.github.io/kinan-app/</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://ameertll2-cyber.github.io/kinan-app/privacy.html</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
+  <url><loc>https://ameertll2-cyber.github.io/kinan-app/</loc><lastmod>2026-12-05</lastmod><priority>1.0</priority></url>
+  <url><loc>https://ameertll2-cyber.github.io/kinan-app/editions.html</loc><lastmod>2026-12-05</lastmod><priority>0.9</priority></url>
+  <url><loc>https://ameertll2-cyber.github.io/kinan-app/guide.html</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ameertll2-cyber.github.io/kinan-app/support.html</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ameertll2-cyber.github.io/kinan-app/edition-full.html</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ameertll2-cyber.github.io/kinan-app/edition-general.html</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ameertll2-cyber.github.io/kinan-app/edition-restaurant.html</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ameertll2-cyber.github.io/kinan-app/edition-pharmacy.html</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ameertll2-cyber.github.io/kinan-app/edition-drugstore.html</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ameertll2-cyber.github.io/kinan-app/edition-clothes.html</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ameertll2-cyber.github.io/kinan-app/edition-office.html</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ameertll2-cyber.github.io/kinan-app/privacy.html</loc><lastmod>2026-12-05</lastmod><priority>0.3</priority></url>
 </urlset>
