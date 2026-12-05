@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ameertll2-cyber.github.io/kinan-app/sitemap.xml
