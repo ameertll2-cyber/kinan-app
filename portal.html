@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بوابة الشركة — كِنان</title>
+<meta name="description" content="بوابة شركات كِنان: حالة الترخيص، تنزيل ملف التفعيل أو التمديد، وآخر تحديث معتمد.">
+<style>
+:root{--navy:#13294b;--blue:#254d80;--gold:#e0b030;--ink:#1d2737;--muted:#586579;--line:#e1e7ef;--paper:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.9 Tahoma,Arial,sans-serif}
+main{max-width:640px;margin:auto;padding:22px}a{color:var(--blue)}
+.button{display:inline-block;padding:9px 18px;border:2px solid transparent;border-radius:11px;background:var(--gold);color:var(--navy);font-weight:800;text-decoration:none;cursor:pointer;font:inherit}
+.button.outline{background:#fff;border-color:var(--blue);color:var(--blue)}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px}
+.note,.intro{color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<p><a href="./">← موقع كِنان</a></p>
+<section id="portal" aria-labelledby="portal-title">
+      <h2 id="portal-title">بوابة الشركة: التفعيل والتحديث</h2>
+      <p class="intro">اكتب رقم شركتك (KC-…) وبريد الترخيص لترى حالة ترخيصك، وتنزّل ملف التفعيل أو التمديد الذي أصدره لك المطوّر، وآخر تحديث معتمد لإصدارك.</p>
+      <form id="pf" class="card" style="display:grid;gap:10px;max-width:520px">
+        <input id="pc" placeholder="رقم الشركة KC-…" dir="ltr" autocomplete="off" required style="padding:10px;border:1px solid var(--line);border-radius:9px">
+        <input id="pe" type="email" placeholder="بريد الترخيص" dir="ltr" autocomplete="email" required style="padding:10px;border:1px solid var(--line);border-radius:9px">
+        <button class="button" type="submit">عرض حالة الترخيص</button>
+      </form>
+      <div id="po" class="card" style="display:none;margin-top:12px;max-width:520px"></div>
+      <p class="note">لا تُدخل كلمة مرور. تُرسل البيانات إلى خدمة Apps Script الخاصة بكِنان فقط. راجع <a href="./privacy.html">سياسة الخصوصية</a>.</p>
+    </section>
+</main>
+<script>
+(function(){var U='https://script.google.com/macros/s/AKfycbz7WnQUeHsWeIeaF8zmBgQG4VScwwuKlcmDeW1lp379_5nbNBpMaUQcrYN5tCw5kF4bhw/exec',f=document.getElementById('pf'),o=document.getElementById('po');
+function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+async function call(b){var r=await fetch(U,{method:'POST',body:JSON.stringify(b)});return r.json()}
+function dl(n,t){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download=n;document.body.appendChild(a);a.click();a.remove()}
+f.onsubmit=async function(e){e.preventDefault();o.style.display='block';o.textContent='جارٍ التحقق…';
+ try{var cid=document.getElementById('pc').value.trim(),em=document.getElementById('pe').value.trim(),r=await call({a:'portal',cid:cid,email:em});
+ if(!r.ok){o.textContent=r.err||'خطأ';return}
+ var h='<h3>'+esc(r.shop||cid)+'</h3><p>الحالة: <b>'+esc(r.st)+'</b> · ينتهي: '+esc(r.exp||'—')+' · الأجهزة: '+esc(r.devs)+'</p><p>إصدارك: '+esc(r.ed||'—')+' '+esc(r.ver)+'</p>';
+ if(r.upd)h+='<p>تحديث معتمد: <b>'+esc(r.upd.ver)+'</b> <a class="button" href="'+esc(r.upd.url)+'" rel="noopener">تنزيل</a><br><small>SHA-256: '+esc(r.upd.sha)+'</small></p>';else h+='<p>لا يوجد تحديث أحدث.</p>';
+ h+='<div id="pk">';(r.klic||[]).forEach(function(k,i){h+='<p>ملف '+(k.op==='update'?'تحديث':'تفعيل/تمديد')+' ('+esc(k.at)+') <button class="button" data-i="'+i+'">تنزيل</button></p>'});h+='</div>';
+ h+='<p><button class="button outline" id="pa">طلب تفعيل</button> <button class="button outline" id="px">طلب تمديد</button></p><p id="pm"></p>';
+ o.innerHTML=h;
+ o.querySelectorAll('#pk button').forEach(function(b){b.onclick=function(){var k=r.klic[+b.dataset.i];dl(k.name,k.file)}});
+ function rq(t){return async function(){var n=prompt('اسمك'),p=n&&prompt('رقم هاتفك');if(!n||!p)return;var x=await call({a:'req',t:t,name:n,phone:p,email:em,shop:r.shop,ed:r.ed,ver:r.ver,msg:'رقم الشركة: '+cid});document.getElementById('pm').textContent=x.ok?'وصل طلبك إلى المطوّر.':(x.err||'خطأ')}}
+ document.getElementById('pa').onclick=rq('activate');document.getElementById('px').onclick=rq('extend');
+ }catch(x){o.textContent='تعذّر الاتصال: '+x.message}}})();
+</script>
+</body>
+</html>
