@@ -125,6 +125,12 @@ footer{margin-top:40px;padding:24px 22px;text-align:center;border-top:1px solid 
 footer .flinks{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-bottom:10px}
 footer .flinks a{text-decoration:none;font-weight:700}
 @media(max-width:700px){.nav{align-items:flex-start;flex-direction:column}.navlinks{gap:4px 11px}.hero{padding:25px 21px}main{margin:20px auto}}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.shots figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.shots img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+.shots figcaption{padding:12px 15px;color:var(--muted);font-size:14.5px}
+.shots figcaption b{display:block;color:var(--navy);font-size:16px}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -151,7 +157,7 @@ footer .flinks a{text-decoration:none;font-weight:700}
 <h1 id="title">كِنان المحاسبي</h1>
 <p class="lead">برنامج مكتبي للمحلات والمطاعم والمقاهي والصيدليات والمذاخر والمكاتب. يدير المبيعات والمخزون والحسابات ونقاط البيع من واجهة عربية، ويعمل محليًا دون إنترنت للمهام اليومية.</p>
 <div class="actions">
-<a class="button" href="https://script.google.com/macros/s/AKfycbz7WnQUeHsWeIeaF8zmBgQG4VScwwuKlcmDeW1lp379_5nbNBpMaUQcrYN5tCw5kF4bhw/exec#kn-req">اطلب نسخة تجريبية</a>
+<a class="button" href="./request.html">اطلب نسخة تجريبية</a>
 <a class="button outline" href="#editions">تعرّف على الإصدارات</a>
 </div>
 <div class="chips" aria-hidden="false">
@@ -190,7 +196,8 @@ footer .flinks a{text-decoration:none;font-weight:700}
 <section id="screens" aria-labelledby="screens-title">
 <h2 id="screens-title">واجهات البرنامج</h2>
 <p class="intro">تتضمن واجهات كِنان لوحة المتابعة، وقوائم البيع، ونقطة البيع، والمواد والمخازن، وكشوف الحساب، والسندات، والطاولات، والنسخ الاحتياطي، والزبائن والمجهزين.</p>
-<div class="note">ستُضاف صور الواجهات بعد تجهيز لقطات مخصصة للنشر العام. لم تُستخدم صور أو بيانات افتراضية بدلًا من صور البرنامج.</div>
+<div class="shots" id="shots"><figure><a href="./shots/sale.jpg" target="_blank"><img loading="lazy" width="1440" height="860" src="./shots/sale.jpg" alt="قوائم البيع في كِنان"></a><figcaption><b>قوائم البيع</b>كل القوائم بالدينار والدولار، مع البحث والتصفية وتصدير Excel والطباعة.</figcaption></figure><figure><a href="./shots/pos.jpg" target="_blank"><img loading="lazy" width="1440" height="860" src="./shots/pos.jpg" alt="نقطة البيع السريع في كِنان"></a><figcaption><b>نقطة البيع السريع</b>باركود وبحث وأزرار لمسية، ودفع نقدي أو بطاقة أو آجل.</figcaption></figure><figure><a href="./shots/reports.jpg" target="_blank"><img loading="lazy" width="1440" height="860" src="./shots/reports.jpg" alt="كشف الحساب في كِنان"></a><figcaption><b>كشف الحساب</b>كشف مفصّل لكل زبون أو مجهّز، يُطبع أو يُرسل مباشرة.</figcaption></figure><figure><a href="./shots/persons.jpg" target="_blank"><img loading="lazy" width="1440" height="860" src="./shots/persons.jpg" alt="الزبائن والمجهزون في كِنان"></a><figcaption><b>الزبائن والمجهزون</b>رصيد كل شخص بالعملتين، مع القبض والصرف والكشف من مكان واحد.</figcaption></figure></div>
+<p class="note">البيانات الظاهرة في الصور بيانات تجريبية.</p>
 </section>
 
 <section id="specs" aria-labelledby="specs-title">
@@ -215,14 +222,14 @@ footer .flinks a{text-decoration:none;font-weight:700}
 <section id="editions" aria-labelledby="editions-title">
 <h2 id="editions-title">إصدارات كِنان</h2>
 <p class="intro">إصدارات مخصصة لأنشطة مختلفة؛ اطلب تجربة أو استفسر عن الميزات المتاحة في ترخيصك.</p>
-<div class="grid">
-<article class="card edition"><h3>الإصدار الكامل</h3><p>مجموعة مزايا البرنامج في إصدار واحد.</p><a class="button outline" style="color:var(--navy);border-color:var(--navy);margin-top:8px" href="./edition-full.html">التفاصيل</a><a class="button" style="margin-top:8px" href="https://script.google.com/macros/s/AKfycbz7WnQUeHsWeIeaF8zmBgQG4VScwwuKlcmDeW1lp379_5nbNBpMaUQcrYN5tCw5kF4bhw/exec#kn-req">اطلب تجربة</a></article>
-<article class="card edition"><h3>محل عام</h3><p>للمحلات والأسواق والجملة والمفرد؛ بيع وشراء ومخازن وحسابات زبائن.</p><a class="button outline" style="color:var(--navy);border-color:var(--navy);margin-top:8px" href="./edition-general.html">التفاصيل</a><a class="button" style="margin-top:8px" href="https://script.google.com/macros/s/AKfycbz7WnQUeHsWeIeaF8zmBgQG4VScwwuKlcmDeW1lp379_5nbNBpMaUQcrYN5tCw5kF4bhw/exec#kn-req">اطلب تجربة</a></article>
-<article class="card edition"><h3>مطعم ومقهى</h3><p>الطاولات والطلبات والنادل وطابعات المطبخ والتوصيل.</p><a class="button outline" style="color:var(--navy);border-color:var(--navy);margin-top:8px" href="./edition-restaurant.html">التفاصيل</a><a class="button" style="margin-top:8px" href="https://script.google.com/macros/s/AKfycbz7WnQUeHsWeIeaF8zmBgQG4VScwwuKlcmDeW1lp379_5nbNBpMaUQcrYN5tCw5kF4bhw/exec#kn-req">اطلب تجربة</a></article>
-<article class="card edition"><h3>صيدلية</h3><p>الأدوية والتشغيلات والصلاحية والبدائل والتنبيه قبل الانتهاء.</p><a class="button outline" style="color:var(--navy);border-color:var(--navy);margin-top:8px" href="./edition-pharmacy.html">التفاصيل</a><a class="button" style="margin-top:8px" href="https://script.google.com/macros/s/AKfycbz7WnQUeHsWeIeaF8zmBgQG4VScwwuKlcmDeW1lp379_5nbNBpMaUQcrYN5tCw5kF4bhw/exec#kn-req">اطلب تجربة</a></article>
-<article class="card edition"><h3>مذخر أدوية</h3><p>بيع الجملة للصيدليات والمندوبون ومستويات الأسعار والتشغيلات.</p><a class="button outline" style="color:var(--navy);border-color:var(--navy);margin-top:8px" href="./edition-drugstore.html">التفاصيل</a><a class="button" style="margin-top:8px" href="https://script.google.com/macros/s/AKfycbz7WnQUeHsWeIeaF8zmBgQG4VScwwuKlcmDeW1lp379_5nbNBpMaUQcrYN5tCw5kF4bhw/exec#kn-req">اطلب تجربة</a></article>
-<article class="card edition"><h3>محل ملابس</h3><p>المقاسات والألوان والباركود وتصفية المواسم.</p><a class="button outline" style="color:var(--navy);border-color:var(--navy);margin-top:8px" href="./edition-clothes.html">التفاصيل</a><a class="button" style="margin-top:8px" href="https://script.google.com/macros/s/AKfycbz7WnQUeHsWeIeaF8zmBgQG4VScwwuKlcmDeW1lp379_5nbNBpMaUQcrYN5tCw5kF4bhw/exec#kn-req">اطلب تجربة</a></article>
-<article class="card edition"><h3>مكتب وخدمات</h3><p>سندات ومصروفات ورواتب وكشوف حسابات للمكاتب والشركات الخدمية.</p><a class="button outline" style="color:var(--navy);border-color:var(--navy);margin-top:8px" href="./edition-office.html">التفاصيل</a><a class="button" style="margin-top:8px" href="https://script.google.com/macros/s/AKfycbz7WnQUeHsWeIeaF8zmBgQG4VScwwuKlcmDeW1lp379_5nbNBpMaUQcrYN5tCw5kF4bhw/exec#kn-req">اطلب تجربة</a></article>
+<div class="grid" data-editions>
+<article class="card edition"><h3>الإصدار الكامل</h3><p>مجموعة مزايا البرنامج في إصدار واحد.</p><a class="button outline" style="color:var(--navy);border-color:var(--navy);margin-top:8px" href="./edition-full.html">التفاصيل</a><a class="button" style="margin-top:8px" href="./request.html?ed=full">اطلب تجربة</a></article>
+<article class="card edition"><h3>محل عام</h3><p>للمحلات والأسواق والجملة والمفرد؛ بيع وشراء ومخازن وحسابات زبائن.</p><a class="button outline" style="color:var(--navy);border-color:var(--navy);margin-top:8px" href="./edition-general.html">التفاصيل</a><a class="button" style="margin-top:8px" href="./request.html?ed=general">اطلب تجربة</a></article>
+<article class="card edition"><h3>مطعم ومقهى</h3><p>الطاولات والطلبات والنادل وطابعات المطبخ والتوصيل.</p><a class="button outline" style="color:var(--navy);border-color:var(--navy);margin-top:8px" href="./edition-restaurant.html">التفاصيل</a><a class="button" style="margin-top:8px" href="./request.html?ed=restaurant">اطلب تجربة</a></article>
+<article class="card edition"><h3>صيدلية</h3><p>الأدوية والتشغيلات والصلاحية والبدائل والتنبيه قبل الانتهاء.</p><a class="button outline" style="color:var(--navy);border-color:var(--navy);margin-top:8px" href="./edition-pharmacy.html">التفاصيل</a><a class="button" style="margin-top:8px" href="./request.html?ed=pharmacy">اطلب تجربة</a></article>
+<article class="card edition"><h3>مذخر أدوية</h3><p>بيع الجملة للصيدليات والمندوبون ومستويات الأسعار والتشغيلات.</p><a class="button outline" style="color:var(--navy);border-color:var(--navy);margin-top:8px" href="./edition-drugstore.html">التفاصيل</a><a class="button" style="margin-top:8px" href="./request.html?ed=drugstore">اطلب تجربة</a></article>
+<article class="card edition"><h3>محل ملابس</h3><p>المقاسات والألوان والباركود وتصفية المواسم.</p><a class="button outline" style="color:var(--navy);border-color:var(--navy);margin-top:8px" href="./edition-clothes.html">التفاصيل</a><a class="button" style="margin-top:8px" href="./request.html?ed=clothes">اطلب تجربة</a></article>
+<article class="card edition"><h3>مكتب وخدمات</h3><p>سندات ومصروفات ورواتب وكشوف حسابات للمكاتب والشركات الخدمية.</p><a class="button outline" style="color:var(--navy);border-color:var(--navy);margin-top:8px" href="./edition-office.html">التفاصيل</a><a class="button" style="margin-top:8px" href="./request.html?ed=office">اطلب تجربة</a></article>
 </div>
 </section>
 
@@ -251,25 +258,25 @@ footer .flinks a{text-decoration:none;font-weight:700}
 
 <section id="requests" aria-labelledby="requests-title">
 <h2 id="requests-title">طلب نسخة أو تحديث أو تطوير خاص</h2>
-<p class="intro">نموذج الطلب الموجود في خدمة كِنان يسجل طلبك ويحاول إرسال إشعار إلى المطوّر. التحديث يتطلب بريد الترخيص المسجل في البرنامج.</p>
+<p class="intro">نموذج الطلب يسجل طلبك ويُشعر المطوّر. التحديث يتطلب بريد الترخيص المسجل في البرنامج.</p>
 <div class="actions">
-<a class="button" href="https://script.google.com/macros/s/AKfycbz7WnQUeHsWeIeaF8zmBgQG4VScwwuKlcmDeW1lp379_5nbNBpMaUQcrYN5tCw5kF4bhw/exec#kn-req">فتح نموذج الطلب الحقيقي</a>
+<a class="button" href="./request.html">فتح نموذج الطلب</a>
 <a class="button outline" href="mailto:ameertll2@gmail.com">مراسلة المطوّر</a>
 </div>
-<p class="note">يفتح النموذج خدمة Google Apps Script الخارجية، ويطلب معلومات التواصل ونوع الطلب. راجع <a href="./privacy.html">سياسة الخصوصية</a> قبل الإرسال.</p>
+<p class="note">يطلب النموذج معلومات التواصل ونوع الطلب، ويرسلها إلى خدمة كِنان على Google. راجع <a href="./privacy.html">سياسة الخصوصية</a> قبل الإرسال.</p>
 </section>
 
 <section id="protection" aria-labelledby="protection-title">
 <h2 id="protection-title">الحماية عند فقدان الحاسبة</h2>
-<p class="intro">يوفر الموقع الأصلي خدمة طوارئ لمالك الترخيص للتحقق من الطلب واتخاذ إجراء مثل قفل البرنامج أو إرسال أمر مسح عن بُعد وفق إعدادات كِنان.</p>
+<p class="intro">يستطيع مالك الترخيص، برمز الطوارئ الذي أنشأه في البرنامج، قفل كِنان أو مسح بياناته عن بُعد.</p>
 <div class="note privacy-warning">لا تستخدم خدمة الطوارئ إلا عند فقدان الجهاز أو سرقته، واقرأ الإجراء المعروض قبل تأكيده؛ قد يؤدي المسح إلى إزالة بيانات البرنامج من الحاسبة المستهدفة.</div>
-<p><a class="button" href="https://sites.google.com/view/kinan-app">فتح موقع خدمة الطوارئ الحالي</a></p>
+<p><a class="button" href="./emergency.html">فتح خدمة الطوارئ</a></p>
 </section>
 
 <section id="contact" aria-labelledby="contact-title">
 <h2 id="contact-title">التواصل مع المطوّر</h2>
 <p class="intro">للاستفسار عن التركيب أو الترخيص أو الدعم الفني:</p>
-<p><a class="button" href="mailto:ameertll2@gmail.com">ameertll2@gmail.com</a> <a class="button outline" style="color:var(--navy);border-color:var(--navy)" href="./support.html">صفحة الدعم</a></p>
+<p><span data-contact></span> <a class="button" href="mailto:ameertll2@gmail.com">ameertll2@gmail.com</a> <a class="button outline" style="color:var(--navy);border-color:var(--navy)" href="./support.html">صفحة الدعم</a></p>
 </section>
 </main>
 <footer>
@@ -285,5 +292,6 @@ footer .flinks a{text-decoration:none;font-weight:700}
 </div>
 كِنان المحاسبي — برنامج محاسبة ونقطة بيع عربي للمحلات والمطاعم والصيدليات والمذاخر والمكاتب.
 </footer>
+<script src="./kinan.js" defer></script>
 </body>
 </html>
