@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>بوابة الشركة | ترخيص كِنان وتحديثاته</title>
-<meta name="description" content="بوابة شركات كِنان: حالة الترخيص، وتنزيل ملف التفعيل أو التمديد، وآخر تحديث معتمد لنسختك.">
+<meta name="description" content="بوابة شركات كِنان: حالة الترخيص، وتنزيل ملف التفعيل أو التمديد، وتحديث نسختك بزر واحد بعد موافقة المطوّر.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#13294b">
 <link rel="canonical" href="https://ameertll2-cyber.github.io/kinan-app/portal.html">
@@ -13,11 +13,11 @@
 <meta property="og:locale" content="ar_AR">
 <meta property="og:url" content="https://ameertll2-cyber.github.io/kinan-app/portal.html">
 <meta property="og:title" content="بوابة الشركة | ترخيص كِنان وتحديثاته">
-<meta property="og:description" content="بوابة شركات كِنان: حالة الترخيص، وتنزيل ملف التفعيل أو التمديد، وآخر تحديث معتمد لنسختك.">
+<meta property="og:description" content="بوابة شركات كِنان: حالة الترخيص، وتنزيل ملف التفعيل أو التمديد، وتحديث نسختك بزر واحد بعد موافقة المطوّر.">
 <meta property="og:image" content="https://ameertll2-cyber.github.io/kinan-app/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="بوابة الشركة | ترخيص كِنان وتحديثاته">
-<meta name="twitter:description" content="بوابة شركات كِنان: حالة الترخيص، وتنزيل ملف التفعيل أو التمديد، وآخر تحديث معتمد لنسختك.">
+<meta name="twitter:description" content="بوابة شركات كِنان: حالة الترخيص، وتنزيل ملف التفعيل أو التمديد، وتحديث نسختك بزر واحد بعد موافقة المطوّر.">
 <meta name="twitter:image" content="https://ameertll2-cyber.github.io/kinan-app/og-image.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://ameertll2-cyber.github.io/kinan-app/"},{"@type":"ListItem","position":2,"name":"بوابة الشركة","item":"https://ameertll2-cyber.github.io/kinan-app/portal.html"}]}
@@ -41,7 +41,7 @@
 </header>
 <main>
 <p class="crumbs"><a href="./">الرئيسية</a> ‹ بوابة الشركة</p><section class="page-hero"><p class="eyebrow">لأصحاب التراخيص</p><h1>بوابة الشركة</h1>
-<p>حالة ترخيصك، وملف التفعيل أو التمديد الذي أصدره لك المطوّر، وآخر تحديث معتمد لنسختك.</p></section>
+<p>حالة ترخيصك، وملف التفعيل أو التمديد الذي أصدره لك المطوّر، وتحديث نسختك بزر واحد بعد موافقة المطوّر.</p></section>
 <h2>بيانات الترخيص</h2>
 <form class="form" id="pf">
 <label>رقم الشركة<input id="pc" required dir="ltr" autocomplete="off" placeholder="KC-XXXX-XXXX-XXXX-XXXX"></label>
@@ -75,10 +75,12 @@ f.onsubmit=async function(e){e.preventDefault();o.style.display='block';o.textCo
  try{var cid=document.getElementById('pc').value.trim(),em=document.getElementById('pe').value.trim(),r=await call({a:'portal',cid:cid,email:em});
  if(!r.ok){o.textContent=r.err||'خطأ';return}
  var h='<h3>'+esc(r.shop||cid)+'</h3><div class="kv"><div><small>الحالة</small><b>'+esc(r.st)+'</b></div><div><small>ينتهي</small><b>'+esc(r.exp||'بلا انتهاء')+'</b></div><div><small>عدد الحاسبات</small><b>'+esc(r.devs)+'</b></div><div><small>نسختك</small><b>'+esc(r.ver)+'</b></div></div>';
- h+='<h3>التحديث</h3>'+(r.upd?'<p>النسخة <b>'+esc(r.upd.ver)+'</b> جاهزة. <a class="button" href="'+esc(r.upd.url)+'" rel="noopener">تنزيل</a></p><details><summary>بصمة الملف للتحقق</summary><code dir="ltr" style="word-break:break-all">'+esc(r.upd.sha)+'</code></details>':'<p>نسختك هي الأحدث.</p>');
+ var UT={wait:'✓ وصل طلبك وينتظر موافقة المطوّر. تصلك رسالة على بريد الترخيص.',ok:'✓ وافق المطوّر. افتح كِنان والإنترنت متصل: يُنزَّل التحديث ويطلب إعادة التشغيل، وبياناتك كما هي. وإن لم يظهر فاضغط «البحث عن تحديث الآن» في إعداد النظام ← الترخيص.'},un=r.upd&&('<b>'+esc(r.upd.ver)+'</b>'+(r.upd.day?' (جولة '+esc(r.upd.day.split('-').reverse().join('/'))+')':''));
+ h+='<h3>التحديث</h3>'+(r.upd?'<p>أحدث نسخة معتمدة لإصدارك: '+un+'.</p>'+(r.upd.note?'<p style="white-space:pre-line">'+esc(r.upd.note)+'</p>':'')+(UT[r.upd.req]?'<p class="res good">'+UT[r.upd.req]+'</p>':(r.upd.req==='no'?'<p class="res bad">لم تتم الموافقة على طلبك السابق. يمكنك الطلب من جديد أو مراسلة المطوّر.</p>':'')+'<button class="button" type="button" id="up">حدّث نسختي</button><div class="res" id="um" role="status" aria-live="polite"></div>'):'<p>لا تحديث معتمد لنسختك الآن.</p>');
  h+='<h3 style="margin-top:14px">ملفات التفعيل</h3><div id="pk">'+((r.klic||[]).map(function(k,i){return '<p>ملف '+(k.op==='update'?'تحديث':'تفعيل أو تمديد')+' ('+esc(k.at)+') <button class="button" type="button" data-i="'+i+'">تنزيل</button></p>'}).join('')||'<p>لا ملفات بعد. اطلب تفعيلًا أو تمديدًا أدناه، ويظهر الملف هنا حين يصدره المطوّر.</p>')+'</div>';
  h+='<h3 style="margin-top:14px">طلب جديد</h3><form class="form" id="pq" style="border:0;padding:0"><label>الاسم<input id="pn" required maxlength="80" autocomplete="name"></label><label>رقم الهاتف<input id="pt" type="tel" required maxlength="30" dir="ltr" autocomplete="tel"></label><label class="all">الطلب<select id="pk2"><option value="extend">تمديد الترخيص</option><option value="activate">تفعيل</option></select></label><button class="button all" type="submit" id="pg">إرسال</button><div class="res all" id="pm" role="status" aria-live="polite"></div></form>';
  o.innerHTML=h;
+ var ub=document.getElementById('up');if(ub)ub.onclick=async function(){var m=document.getElementById('um');ub.disabled=true;m.className='res';m.textContent='جارٍ الإرسال…';try{var x=await call({a:'updreq',cid:cid,email:em});m.className='res '+(x.ok?'good':'bad');m.textContent=x.ok?UT[x.st]:(x.err||'تعذّر الإرسال');ub.hidden=!!x.ok;if(!x.ok)ub.disabled=false}catch(y){ub.disabled=false;m.className='res bad';m.textContent='تعذّر الاتصال. تأكد من الإنترنت وأعد المحاولة.'}};
  o.querySelectorAll('#pk button').forEach(function(b){b.onclick=function(){var k=r.klic[+b.dataset.i];dl(k.name,k.file)}});
  document.getElementById('pq').onsubmit=async function(ev){ev.preventDefault();var v=function(i){return document.getElementById(i).value.trim()},m=document.getElementById('pm'),g=document.getElementById('pg');g.disabled=true;m.className='res';m.textContent='جارٍ الإرسال…';
   try{var x=await call({a:'req',t:v('pk2'),name:v('pn'),phone:v('pt'),email:em,shop:r.shop,ed:r.ed,ver:r.ver,msg:'رقم الشركة: '+cid});m.className='res '+(x.ok?'good':'bad');m.textContent=x.ok?'✓ وصل طلبك إلى المطوّر.':(x.err||'تعذّر الإرسال')}catch(y){m.className='res bad';m.textContent='تعذّر الاتصال. تأكد من الإنترنت وأعد المحاولة.'}g.disabled=false};
