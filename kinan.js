@@ -32,15 +32,28 @@ function contact(d){var L=d.links||{},h='';
  if(L['البريد الظاهر'])document.querySelectorAll('a[href^="mailto:"]').forEach(function(a){if(a.textContent.indexOf('@')>0)a.textContent=L['البريد الظاهر'];a.href='mailto:'+L['البريد الظاهر']})}
 
 /* نموذج الطلب */
-var preset=function(){var k=new URLSearchParams(location.search).get('ed');if(k&&$('rqE').querySelector('option[value="'+k.replace(/[^\w-]/g,'')+'"]'))$('rqE').value=k};
+var trialOn=function(){};var preset=function(){var k=new URLSearchParams(location.search).get('ed');if(k&&$('rqE').querySelector('option[value="'+k.replace(/[^\w-]/g,'')+'"]'))$('rqE').value=k};
 if($('rq')){
- var type=function(){var t=$('rqT').value;$('rqUp').hidden=t!=='update';$('rqM').required=t==='custom';$('rqM').placeholder=t==='custom'?'صف ما تحتاجه: تقرير، ميزة، ربط جهاز…':'ملاحظات (اختياري)'};
+ var TR=false,type=function(){var t=$('rqT').value,tr=TR&&t==='trial';['rqPw','rqBw','rqHow'].forEach(function(i){$(i).hidden=!tr});['rqPass','rqB','rqS','rqMail','rqE'].forEach(function(i){$(i).required=tr});$('rqMailT').textContent=tr?'البريد (به تدخل لتنزيل نسختك)':'البريد (بريد الترخيص عند طلب تحديث)';$('rqUp').hidden=t!=='update';$('rqM').required=t==='custom';$('rqM').placeholder=t==='custom'?'صف ما تحتاجه: تقرير، ميزة، ربط جهاز…':'ملاحظات (اختياري)'};
  var t0=new URLSearchParams(location.search).get('t');if(t0==='update'||t0==='custom')$('rqT').value=t0;$('rqT').onchange=type;type();preset();
+ /* التسجيل وموافقة المطوّر يظهران حين يدعمهما الخادم */
+ trialOn=function(){TR=true;type()};
  $('rq').onsubmit=function(e){e.preventDefault();var r=$('rqR'),b=$('rqG');b.disabled=true;say(r,'جارٍ الإرسال…');
-  call({a:'req',t:$('rqT').value,name:$('rqN').value.trim(),phone:$('rqP').value.trim(),email:$('rqMail').value.trim(),shop:$('rqS').value.trim(),city:$('rqC').value.trim(),ed:$('rqE').value,ver:$('rqV').value.trim(),msg:$('rqM').value.trim()}).then(function(o){
-   b.disabled=false;if(!o.ok)return say(r,o.err||DOWN,1);say(r,'✓ وصل طلبك، وسنتواصل معك على الرقم الذي كتبته.');
-   if(/^https:\/\/drive\.google\.com\//.test(o.url||'')){var a=document.createElement('a');a.className='button';a.href=o.url;a.textContent='تنزيل النسخة التجريبية';r.appendChild(document.createElement('br'));r.appendChild(a)}
+  call({a:'req',t:$('rqT').value,name:$('rqN').value.trim(),phone:$('rqP').value.trim(),email:$('rqMail').value.trim(),shop:$('rqS').value.trim(),city:$('rqC').value.trim(),ed:$('rqE').value,ver:$('rqV').value.trim(),msg:$('rqM').value.trim(),pass:TR&&$('rqT').value==='trial'?$('rqPass').value:undefined,biz:$('rqB').value.trim()}).then(function(o){
+   b.disabled=false;if(!o.ok)return say(r,o.err||DOWN,1);say(r,o.wait?'✓ سُجّل طلبك وينتظر موافقة المطوّر. تصلك رسالة على بريدك، ثم تنزّل نسختك من ':'✓ وصل طلبك، وسنتواصل معك على الرقم الذي كتبته.');
+   if(o.wait){var a=document.createElement('a');a.href='./trial.html';a.textContent='نسختي التجريبية';r.appendChild(a)}
    $('rq').reset();type()}).catch(function(){b.disabled=false;say(r,DOWN,1)})}}
+
+/* نسختي التجريبية: الدخول وحال الطلب، والتنزيل بعد الموافقة */
+if($('tl')){var ST={wait:'ينتظر موافقة المطوّر',ok:'تمت الموافقة',no:'لم تتم الموافقة'},dm=function(d){return String(d).slice(0,10).split('-').reverse().join('/')};
+ var auth=function(x){return Object.assign({a:'trial',email:$('tlE').value.trim(),pass:$('tlP').value},x)};
+ var list=function(o){$('tlO').innerHTML='<div class="grid" style="margin-top:14px">'+o.L.map(function(x){return '<article class="card"><h3>'+esc(x.name)+'</h3><p>'+esc(x.shop)+'<br>طلب بتاريخ '+esc(dm(x.at))+'<br><b>'+(x.over?'انتهى أسبوع التجربة':ST[x.st])+'</b>'+(x.end&&!x.over?'<br>آخر يوم في التجربة '+esc(dm(x.end)):'')+'</p>'+(x.st==='ok'&&!x.over?x.has?'<button class="button" type="button" data-id="'+esc(x.id)+'">تنزيل النسخة</button><div class="res" role="status" aria-live="polite"></div>':'<p>الملف قيد التجهيز، عُد بعد قليل.</p>':'')+'</article>'}).join('')+'</div>';
+  $('tlO').querySelectorAll('button').forEach(function(b){b.onclick=function(){var r=b.nextElementSibling;
+   if(!window.kinanTrial||!kinanTrial.ok())return say(r,'متصفحك قديم. افتح الصفحة من Chrome أو Edge حديث.',1);
+   b.disabled=true;say(r,'جارٍ التجهيز، قد يستغرق دقيقة…');
+   call(auth({get:b.dataset.id})).then(function(o){if(!o.ok)throw{t:o.err};return kinanTrial.make(o)}).then(function(f){var a=document.createElement('a');a.href=URL.createObjectURL(f.blob);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},6e4);b.disabled=false;say(r,'✓ نُزّل الملف: '+f.name)}).catch(function(e){b.disabled=false;say(r,e&&e.t||DOWN,1)})}})};
+ $('tl').onsubmit=function(e){e.preventDefault();var r=$('tlR'),b=$('tlG');b.disabled=true;say(r,'جارٍ الدخول…');$('tlO').innerHTML='';
+  call(auth()).then(function(o){b.disabled=false;if(!o.L)return say(r,o.err&&o.err.length<120?o.err:DOWN,1);say(r,'');list(o)}).catch(function(){b.disabled=false;say(r,DOWN,1)})}}
 
 /* خدمة الطوارئ */
 if($('sos')){
@@ -48,5 +61,5 @@ if($('sos')){
  $('sos').onsubmit=function(e){e.preventDefault();var r=$('sosR'),b=$('sosG');b.disabled=true;say(r,'جارٍ التنفيذ…');
   call({a:'sos',email:$('sosE').value.trim(),code:$('sosC').value.trim(),act:$('sosA').value}).then(function(o){b.disabled=false;say(r,o.ok?'✓ '+o.msg:o.err||DOWN,!o.ok);if(o.ok)$('sosC').value=''}).catch(function(){b.disabled=false;say(r,DOWN,1)})}}
 
-if(document.querySelector('[data-editions],[data-contact],#shots,#rqE'))call({a:'data'}).then(function(d){if(!d||d.err)return;editions(d);shots(d);contact(d)}).catch(function(){});
+if(document.querySelector('[data-editions],[data-contact],#shots,#rqE'))call({a:'data'}).then(function(d){if(!d||d.err)return;editions(d);shots(d);contact(d);if(d.tr)trialOn()}).catch(function(){});
 })();

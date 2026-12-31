@@ -42,15 +42,18 @@
 <main>
 <p class="crumbs"><a href="./">الرئيسية</a> ‹ طلب نسخة</p><section class="page-hero"><p class="eyebrow">دقيقة واحدة تكفي</p><h1>اطلب كِنان</h1>
 <p>نسخة تجريبية، أو تحديث لنسختك، أو تطوير خاص بنشاطك. يصل طلبك إلى المطوّر مباشرة.</p></section>
+<p class="note" id="rqHow" hidden>النسخة التجريبية: سجّل ببياناتك وعملك، ثم يراجع المطوّر طلبك. بعد الموافقة تدخل من <a href="./trial.html">نسختي التجريبية</a> وتنزّلها، ومدتها أسبوع من يوم أول تنزيل.</p>
 <h2>بيانات الطلب</h2>
 <form class="form" id="rq">
 <label class="all">نوع الطلب<select id="rqT"><option value="trial">نسخة تجريبية</option><option value="update">تحديث نسختي</option><option value="custom">تطوير خاص</option></select></label>
 <label>الاسم<input id="rqN" required maxlength="80" autocomplete="name"></label>
 <label>رقم الهاتف<input id="rqP" required type="tel" maxlength="30" dir="ltr" autocomplete="tel" placeholder="07XXXXXXXXX"></label>
-<label>الإصدار المطلوب<select id="rqE"><option value="">اختر</option><option value="full">الإصدار الكامل</option><option value="general">محل عام</option><option value="restaurant">مطعم ومقهى</option><option value="pharmacy">صيدلية</option><option value="drugstore">مذخر أدوية</option><option value="clothes">محل ملابس</option><option value="office">مكتب وخدمات</option><option value="cars">معارض السيارات</option></select></label>
+<label>الإصدار المطلوب<select id="rqE"><option value="">اختر</option><option value="full">الإصدار الكامل</option><option value="general">محل عام</option><option value="restaurant">مطعم ومقهى</option><option value="pharmacy">صيدلية</option><option value="drugstore">مذخر أدوية</option><option value="clothes">محل ملابس</option><option value="office">مكتب وخدمات</option><option value="cars">معارض السيارات</option><option value="exchange">صرافة</option><option value="lab">مختبر تحليلات</option></select></label>
 <label>اسم المحل أو الشركة<input id="rqS" maxlength="80" autocomplete="organization"></label>
 <label>المدينة<input id="rqC" maxlength="40"></label>
-<label>البريد (بريد الترخيص عند طلب تحديث)<input id="rqMail" type="email" maxlength="100" dir="ltr" autocomplete="email"></label>
+<label><span id="rqMailT">البريد (بريد الترخيص عند طلب تحديث)</span><input id="rqMail" type="email" maxlength="100" dir="ltr" autocomplete="email"></label>
+<label id="rqPw" hidden>كلمة دخول تختارها (6 أحرف فأكثر)<input id="rqPass" type="password" minlength="6" maxlength="60" dir="ltr" autocomplete="new-password"></label>
+<label id="rqBw" hidden>طبيعة عملك<input id="rqB" maxlength="200" placeholder="مثال: بيع مواد غذائية بالمفرد"></label>
 <label id="rqUp" hidden>رقم نسختك الحالية<input id="rqV" maxlength="30" dir="ltr"></label>
 <label class="all">التفاصيل<textarea id="rqM" rows="4" maxlength="2000"></textarea></label>
 <button class="button all" id="rqG" type="submit">إرسال الطلب</button><div class="res all" id="rqR" role="status" aria-live="polite"></div>
@@ -66,11 +69,12 @@
 <a href="./support.html">الدعم</a>
 <a href="./portal.html">بوابة الشركة</a>
 <a href="./request.html">اطلب نسخة</a>
+<a href="./trial.html">نسختي التجريبية</a>
 <a href="./emergency.html">طوارئ السرقة أو الفقدان</a>
 <a href="./privacy.html">سياسة الخصوصية</a>
 <a href="mailto:ameertll2@gmail.com">راسلنا</a>
 </div>
-كِنان المحاسبي — برنامج محاسبة ونقطة بيع عربي للمحلات والمطاعم والصيدليات والمذاخر والمكاتب.
+كِنان المحاسبي — برنامج محاسبة ونقطة بيع عربي للمحلات والمطاعم والصيدليات والمذاخر والمختبرات والمكاتب ومعارض السيارات والصيرفة.
 </footer>
 <script src="./kinan.js" defer></script>
 </body>
